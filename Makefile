@@ -1,8 +1,15 @@
 CXX := g++
-CXXFLAGS := -std=c++20 -O2 -Wall -Wextra -pthread -Iinclude
+HAS_AVX2 := $(shell echo 'int main(){}' | $(CXX) -x c++ -mavx2 -mbmi2 -mpopcnt - -o /dev/null 2>/dev/null && echo 1 || echo 0)
+ifeq ($(HAS_AVX2),1)
+ARCH_FLAGS ?= -mavx2 -mbmi2 -mpopcnt
+else
+ARCH_FLAGS ?=
+endif
+
+CXXFLAGS := -std=c++20 -O3 -Wall -Wextra -pthread $(ARCH_FLAGS) -Iinclude
 LDFLAGS := -pthread
 
-LIB_SRCS := src/linalg.cpp src/quantizer.cpp src/hnsw.cpp src/storage.cpp
+LIB_SRCS := src/linalg.cpp src/quantizer.cpp src/ivf.cpp src/hnsw.cpp src/storage.cpp
 LIB_OBJS := $(patsubst src/%.cpp,build/%.o,$(LIB_SRCS))
 MAIN_OBJ := build/main.o
 TEST_OBJ := build/test_rabitq.o
