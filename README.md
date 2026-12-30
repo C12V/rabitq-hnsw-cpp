@@ -1,5 +1,7 @@
 # rabitq-hnsw-cpp
 
+[![CI](https://github.com/C12V/rabitq-hnsw-cpp/actions/workflows/ci.yml/badge.svg)](https://github.com/C12V/rabitq-hnsw-cpp/actions/workflows/ci.yml)
+
 Implementacao em C++20 (zero dependencias externas) do quantizador **Extended RaBitQ** ($B \in \{1, 2, 4, 8\}$ bits, Gao et al., SIGMOD 2024 / 2025) com rotacao pseudo-ortogonal **FWHT** em $O(D \log D)$, kernel **AVX2 FastScan** (`vpshufb`) com fallback escalar identico bit a bit, indice **IVF-RaBitQ** (k-means++), indice de grafo **HNSW** achatado no nivel 0 e serializacao binaria `.rbtq` v2 endurecida.
 
 ## Arquitetura e recursos
