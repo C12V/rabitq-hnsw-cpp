@@ -102,4 +102,4 @@ Com centroides locais k-means++, `IVF-RaBitQ-4bit (2-stage)` atinge `recall@10 =
 
 ## Licença
 
-MIT - 2026 Carlos.
+Apache License 2.0 — Copyright (c) 2026 Carlos (C12V). Consulte [LICENSE](LICENSE) e [NOTICE](NOTICE).
